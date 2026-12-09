@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <style>
   /* 90 × 50 mm card, 1 mm = 6 px */
-  :root{--paper:#FDF1E5;--paper-hi:#FFF8F1;--ink:#7A1023;--ink-2:#9A2A39;--red:#B01E2F;--text:#2A1C19;--muted:#7A6560;
-        --line:rgba(122,16,35,.32);--ko:'Nanum Myeongjo',serif;--en:'Cormorant Garamond',serif;--sans:'Jost','Pretendard',sans-serif;--ksans:'Pretendard',sans-serif}
+  :root{--paper:#F7E7DA;--paper-hi:#FBF0E6;--ink:#7A4440;--ink-2:#9A625B;--red:#B9706A;--text:#3E2A26;--muted:#8C716A;
+        --line:rgba(122,68,64,.32);--ko:'Nanum Myeongjo',serif;--en:'Cormorant Garamond',serif;--sans:'Jost','Pretendard',sans-serif;--ksans:'Pretendard',sans-serif}
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#EDE4DA;display:grid;grid-template-columns:repeat(2,540px);gap:56px 36px;padding:40px;font-family:var(--ko);color:var(--text);
        -webkit-font-smoothing:antialiased;font-variant-numeric:lining-nums;word-break:keep-all}
@@ -27,7 +27,7 @@
   /* shared contact atoms */
   .top{display:flex;justify-content:space-between;align-items:flex-start}
   .qr{display:flex;flex-direction:column;align-items:center;gap:5px}
-  .qr .box{width:52px;height:52px;border:1px dashed rgba(122,16,35,.55);display:grid;place-items:center;
+  .qr .box{width:52px;height:52px;border:1px dashed rgba(122,68,64,.5);display:grid;place-items:center;
            font:500 12px var(--sans);letter-spacing:.1em;color:var(--ink-2)}
   .qr p{font:400 10px var(--sans);color:var(--text)}
   .contact{display:grid;grid-template-columns:16px 1fr;row-gap:5px}
@@ -43,7 +43,7 @@
   .b1 .name{font:500 31px/1 var(--sans);color:var(--text);letter-spacing:-.01em}
   .b1 .name span{font:500 15px var(--ksans);color:var(--muted);margin-left:8px;vertical-align:4px}
   .b1 .role{margin-top:9px;font:400 15.5px var(--sans);color:var(--muted)}
-  .b1 .role i{font-style:normal;margin:0 6px;color:#cbb}
+  .b1 .role i{font-style:normal;margin:0 6px;color:#d4b8ae}
   .b1 .contact{margin-top:16px;font:400 18px/1.35 var(--sans);color:var(--text);grid-template-columns:20px 1fr;row-gap:3px}
   .b1 .bottom{margin-top:auto;border-top:1.5px solid var(--red);padding-top:9px;display:flex;justify-content:space-between;align-items:center}
   .b1 .studio{font:500 12.5px var(--sans);letter-spacing:.1em;color:var(--muted)}
@@ -54,7 +54,7 @@
   .b2 .name{font:500 30px/1 var(--sans);color:var(--text)}
   .b2 .name span{font:500 15px var(--ksans);color:var(--muted);margin-left:8px;vertical-align:4px}
   .b2 .role{margin-top:9px;font:400 15.5px var(--sans);color:var(--muted)}
-  .b2 .role i{font-style:normal;margin:0 6px;color:#cbb}
+  .b2 .role i{font-style:normal;margin:0 6px;color:#d4b8ae}
   .b2 .contact{margin-top:12px;font:400 18px/1.3 var(--sans);grid-template-columns:20px 1fr;row-gap:2px}
   .b2 .rule{margin-top:auto;height:1px;background:var(--red);opacity:.75}
   .b2 .bottom{margin-top:7px;display:flex;justify-content:space-between;align-items:flex-end}
@@ -71,12 +71,12 @@
   .b3 .role i{font-style:normal;margin:0 6px;color:var(--line)}
   .b3 .qr .box{font-family:var(--en);font-weight:700}
   .b3 .qr p{font-family:var(--en);font-weight:700;color:var(--ink);font-size:15px}
-  .b3 .mid{display:flex;justify-content:space-between;align-items:flex-end;margin-top:auto;padding-bottom:8px}
+  .b3 .mid{display:flex;justify-content:space-between;align-items:center;margin:auto 0}
   .b3 .contact{font:600 19px/1.3 var(--en);color:var(--text);grid-template-columns:20px 1fr;row-gap:1px}
   .b3 .contact b{color:var(--red);font-weight:700}
-  .b3 .tiny img{width:36px;height:38px}
+  .b3 .tiny img{width:42px;height:44px}
   .b3 .strip{margin:0 -38px;height:44px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 38px}
-  .b3 .strip .studio{white-space:nowrap;font:700 12px var(--en);letter-spacing:.08em;color:rgba(253,241,229,.85)}
+  .b3 .strip .studio{white-space:nowrap;font:700 12px var(--en);letter-spacing:.08em;color:rgba(247,231,218,.85)}
   .b3 .strip .brand{white-space:nowrap;font:800 14.5px var(--ko);color:var(--paper)}
   .b3 .strip .brand em{font:700 18px var(--en);font-style:normal;letter-spacing:.03em;margin-left:6px}
 
@@ -104,7 +104,7 @@
 <div class="cell"><h3><b>Front</b>Mona · main image</h3>
 <section class="card front" id="card-front"><img src="assets/mona-main.jpg" alt="화장대 방의 모나"></section></div>
 
-<div class="cell"><h3><b>Back 1</b>Ivory Contact · Red Accent (A)</h3>
+<div class="cell"><h3><b>Back 1</b>Blush Contact · Rose Accent (A)</h3>
 <section class="card b1" id="card-back-1"><div class="in">
   <div class="top">
     <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder<i>|</i>Character IP &amp; Product Design</p></div>
@@ -114,7 +114,7 @@
   <div class="bottom"><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div>
 </div></section></div>
 
-<div class="cell"><h3><b>Back 2</b>Tiny Bunnies · Thin Red Line (D)</h3>
+<div class="cell"><h3><b>Back 2</b>Tiny Bunnies · Thin Rose Line (D)</h3>
 <section class="card b2" id="card-back-2"><div class="in">
   <div class="top">
     <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder<i>|</i>Character IP &amp; Product Design</p></div>
@@ -128,7 +128,7 @@
   </div>
 </div></section></div>
 
-<div class="cell"><h3><b>Back 3</b>Exhibition Serif · Wine Strip (A+D)</h3>
+<div class="cell"><h3><b>Back 3</b>Exhibition Serif · Rosewood Strip (A+D)</h3>
 <section class="card b3" id="card-back-3"><div class="in">
   <div class="top">
     <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder<i>|</i>Character IP &amp; Product Design</p></div>
