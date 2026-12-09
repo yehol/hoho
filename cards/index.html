@@ -80,6 +80,47 @@
   .b3 .strip .brand{white-space:nowrap;font:800 14.5px var(--ko);color:var(--paper)}
   .b3 .strip .brand em{font:700 18px var(--en);font-style:normal;letter-spacing:.03em;margin-left:6px}
 
+
+  /* ---------- Mixes of Back 2 × Back 3 ---------- */
+  /* typography */
+  .t-sans .name{font:500 30px/1 var(--sans);color:var(--text)}
+  .t-sans .name span{font:500 15px var(--ksans);color:var(--muted);margin-left:8px;vertical-align:4px}
+  .t-sans .role{margin-top:9px;font:400 15.5px var(--sans);color:var(--muted)}
+  .t-sans .contact{font:400 18px/1.3 var(--sans);color:var(--text);grid-template-columns:20px 1fr;row-gap:2px}
+  .t-sans .contact b{color:var(--ink);font-weight:500}
+  .t-sans .studio{font:500 12px var(--sans);letter-spacing:.1em}
+  .t-sans .brand{font:600 15px var(--ksans)}
+  .t-sans .brand em{font:500 18px var(--sans);font-style:normal;letter-spacing:.03em;margin-left:6px}
+  .t-serif .name{font:700 34px/1 var(--en);color:var(--ink)}
+  .t-serif .name span{font:700 15px var(--ko);color:var(--ink-2);margin-left:7px;vertical-align:4px}
+  .t-serif .role{margin-top:7px;font:600 16.5px var(--en);color:var(--muted)}
+  .t-serif .qr .box{font-family:var(--en);font-weight:700}
+  .t-serif .qr p{font-family:var(--en);font-weight:700;color:var(--ink);font-size:15px}
+  .t-serif .contact{font:600 19px/1.3 var(--en);color:var(--text);grid-template-columns:20px 1fr;row-gap:1px}
+  .t-serif .contact b{color:var(--red);font-weight:700}
+  .t-serif .studio{font:700 12px var(--en);letter-spacing:.08em}
+  .t-serif .brand{font:800 14.5px var(--ko)}
+  .t-serif .brand em{font:700 18px var(--en);font-style:normal;letter-spacing:.03em;margin-left:6px}
+  .studio,.brand{white-space:nowrap}
+  .m .tiny img{width:42px;height:44px}
+  /* layout: strip (from 3) */
+  .L-strip .in{inset:28px 38px 0}
+  .L-strip .mid{display:flex;justify-content:space-between;align-items:center;margin:auto 0}
+  .L-strip .strip{margin:0 -38px;height:44px;background:var(--ink);display:flex;align-items:center;justify-content:space-between;padding:0 38px}
+  .L-strip .strip .studio{color:rgba(255,255,255,.85)}
+  .L-strip .strip .brand{color:#fff}
+  .L-strip.stand .mid{margin:auto 0 0;align-items:flex-end}
+  .L-strip.stand .contact{padding-bottom:12px}
+  .L-strip.light .strip{background:#A88B6B}
+  .L-strip.light .strip .studio{color:#fff}
+  /* layout: thin line (from 2) */
+  .L-line .mid{display:flex;justify-content:space-between;align-items:flex-end;margin:auto 0 0}
+  .L-line .rule{height:1px;background:var(--red);margin-top:10px}
+  .L-line .bottom{margin-top:9px;display:flex;justify-content:space-between;align-items:center}
+  .L-line .bottom.stack{align-items:flex-end}
+  .L-line .studio{color:var(--muted)}
+  .L-line .brand{color:var(--ink)}
+  .L-line.under .mid{margin:auto 0}
   /* ---------- Back 4 · burgundy, ivory type, concept dots ---------- */
   .b4{background:var(--ink)}
   .b4 .in{color:var(--paper)}
@@ -114,35 +155,46 @@
   <div class="bottom"><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div>
 </div></section></div>
 
-<div class="cell"><h3><b>Back 3</b>White · Beige Strip (A+D)</h3>
-<section class="card b3" id="card-back-3"><div class="in">
+<div class="cell"><h3><b>Mix A</b>Sans · Bunnies on Line</h3>
+<section class="card m L-line t-sans" id="card-mix-a"><div class="in">
   <div class="top">
     <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder of MTRL Works</p></div>
     <div class="qr"><div class="box">QR</div><p>@yeo.etcc</p></div>
   </div>
-  <div class="mid">
-    <div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div>
-    <div class="tiny"><img src="assets/tiny-mona.png" alt=""><img src="assets/tiny-chouchou.png" alt=""><img src="assets/tiny-pola.png" alt=""><img src="assets/tiny-berti.png" alt=""></div>
+  <div class="mid"><div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div><div class="tiny"><img src="assets/tiny-mona.png" alt=""><img src="assets/tiny-chouchou.png" alt=""><img src="assets/tiny-pola.png" alt=""><img src="assets/tiny-berti.png" alt=""></div></div>
+  <div class="rule"></div>
+  <div class="bottom"><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div>
+</div></section></div>
+
+<div class="cell"><h3><b>Mix B</b>Serif · Thin Line · Bunnies Below</h3>
+<section class="card m L-line under t-serif" id="card-mix-b"><div class="in">
+  <div class="top">
+    <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder of MTRL Works</p></div>
+    <div class="qr"><div class="box">QR</div><p>@yeo.etcc</p></div>
   </div>
+  <div class="mid"><div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div></div>
+  <div class="rule"></div>
+  <div class="bottom stack"><div><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div><div class="tiny"><img src="assets/tiny-mona.png" alt=""><img src="assets/tiny-chouchou.png" alt=""><img src="assets/tiny-pola.png" alt=""><img src="assets/tiny-berti.png" alt=""></div></div>
+</div></section></div>
+
+<div class="cell"><h3><b>Mix C</b>Sans · Beige Strip</h3>
+<section class="card m L-strip t-sans" id="card-mix-c"><div class="in">
+  <div class="top">
+    <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder of MTRL Works</p></div>
+    <div class="qr"><div class="box">QR</div><p>@yeo.etcc</p></div>
+  </div>
+  <div class="mid"><div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div><div class="tiny"><img src="assets/tiny-mona.png" alt=""><img src="assets/tiny-chouchou.png" alt=""><img src="assets/tiny-pola.png" alt=""><img src="assets/tiny-berti.png" alt=""></div></div>
   <div class="strip"><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div>
 </div></section></div>
 
-<div class="cell"><h3><b>Back 4</b>Burgundy · Ivory Type · Concept Dots</h3>
-<section class="card b4" id="card-back-4"><div class="in">
+<div class="cell"><h3><b>Mix D</b>Serif · Bunnies Standing on Light Strip</h3>
+<section class="card m L-strip stand light t-serif" id="card-mix-d"><div class="in">
   <div class="top">
-    <div><p class="eyebrow">CHARACTER &amp; PRODUCT STUDIO</p><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder of MTRL Works</p></div>
+    <div><p class="name">Yeho Lee<span>이예호</span></p><p class="role">Founder of MTRL Works</p></div>
     <div class="qr"><div class="box">QR</div><p>@yeo.etcc</p></div>
   </div>
-  <div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div>
-  <div class="bottom">
-    <p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p>
-    <div class="dots">
-      <img src="../posters/assets/concept-mona.jpg" alt="" style="object-position:50% 45%">
-      <img src="../posters/assets/concept-chouchou.jpg" alt="" style="object-position:25% 45%">
-      <img src="../posters/assets/concept-pola.jpg" alt="" style="object-position:30% 45%">
-      <img src="../posters/assets/concept-berti.jpg" alt="" style="object-position:72% 30%">
-    </div>
-  </div>
+  <div class="mid"><div class="contact"><b>T</b><span>+82 10 0000 0000</span><b>E</b><span>hello@mtrlworks.com</span><b>A</b><span>Seocho-gu, Seoul, Korea</span></div><div class="tiny"><img src="assets/tiny-mona.png" alt=""><img src="assets/tiny-chouchou.png" alt=""><img src="assets/tiny-pola.png" alt=""><img src="assets/tiny-berti.png" alt=""></div></div>
+  <div class="strip"><p class="studio">CHARACTER &amp; PRODUCT STUDIO</p><p class="brand">머티리얼 웍스<em>MTRL WORKS</em></p></div>
 </div></section></div>
 
 </body>
