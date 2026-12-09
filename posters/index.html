@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Material Bunnies — Posters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#FDF1E5;
+    --paper-hi:#FFF8F1;
+    --ink:#7A1023;        /* burgundy */
+    --ink-2:#9A2A39;
+    --text:#2A1C19;
+    --muted:#7A6560;
+    --line:rgba(122,16,35,.32);
+    --ko:'Nanum Myeongjo',serif;
+    --en:'Cormorant Garamond',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-variant-numeric:lining-nums;background:#EDE4DA;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:40px;font-family:var(--ko);color:var(--text);
+       -webkit-font-smoothing:antialiased;font-style:normal;word-break:keep-all}
+  .sheet{display:flex;gap:40px}
+
+  /* ---------- poster shell ---------- */
+  .poster{position:relative;width:600px;height:848px;background:var(--paper);overflow:hidden;
+          box-shadow:0 1px 2px rgba(60,30,20,.08),0 18px 40px -12px rgba(60,30,20,.22)}
+  .poster::before{ /* paper grain + soft vignette */
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(150,90,60,.07) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .frame{position:absolute;inset:18px;z-index:1;pointer-events:none}
+  .frame svg{width:100%;height:100%;overflow:visible}
+  .content>*{flex-shrink:0}
+  .content{position:relative;z-index:2;height:100%;padding:44px 60px 50px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  /* ---------- shared atoms ---------- */
+  .arch{width:230px;height:46px;display:block}
+  .arch text{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.26em;fill:var(--ink)}
+  .orn{display:flex;align-items:center;gap:14px;color:var(--ink)}
+  .orn::before,.orn::after{content:"";width:64px;height:1px;background:var(--line)}
+  .orn.wide::before,.orn.wide::after{width:92px}
+  .orn svg{width:24px;height:22px}
+  .rule{width:84px;height:1px;background:var(--line)}
+
+  /* ---------- poster 1 ---------- */
+  .p1 .title-en{font-family:var(--en);font-weight:700;font-size:47px;line-height:1;letter-spacing:.01em;white-space:nowrap;color:var(--ink);margin-top:18px}
+  .p1 .title-ko{font-family:var(--ko);font-weight:800;font-size:33px;line-height:1.2;letter-spacing:.06em;color:var(--ink);margin-top:10px}
+  .p1 .rule{margin:28px 0 30px}
+  .p1 .lead{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
+  .p1 .body{margin-top:18px;font-size:16.5px;line-height:1.95;color:var(--text);font-weight:400}
+  .bunnies{display:flex;justify-content:center;gap:22px;margin-top:46px}
+  .bunny{width:102px;display:flex;flex-direction:column;align-items:center}
+  .bunny .ph{width:102px;height:116px;position:relative}
+  .bunny .ph::after{content:"";position:absolute;left:12%;right:12%;bottom:4px;height:10px;border-radius:50%;
+                    background:radial-gradient(closest-side,rgba(90,40,30,.16),transparent);z-index:-1}
+  .bunny img{width:100%;height:100%;object-fit:contain;
+             -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 78%,transparent 100%);
+                     mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 78%,transparent 100%)}
+  .bunny .ko{margin-top:14px;font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--ink)}
+  .bunny .en{margin-top:3px;font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.2em;color:var(--ink-2)}
+  .p1 .foot{margin-top:auto;display:flex;flex-direction:column;align-items:center}
+  .p1 .motto{font-family:var(--en);font-weight:600;font-size:30px;letter-spacing:.01em;color:var(--ink);margin-top:16px}
+  .p1 .brand{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.55em;color:var(--ink);margin-top:14px;padding-left:.55em}
+
+  /* ---------- poster 2 ---------- */
+  .p2 .title{font-weight:800;font-size:40px;line-height:1.3;letter-spacing:.02em;color:var(--ink);margin-top:18px}
+  .p2 .title .tag{display:inline-block;font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.32em;color:var(--paper);
+                  background:var(--ink);padding:5px 10px 4px 13px;border-radius:999px;vertical-align:middle;margin-bottom:12px}
+  .hero{position:relative;margin-top:18px;width:340px;height:124px}
+  .hero .row{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;gap:4px}
+  .hero .row img{width:72px;height:82px;object-fit:contain;
+                 -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 76%,transparent 100%);
+                         mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 76%,transparent 100%)}
+  .hero .ribbon{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);width:310px;height:22px}
+  .hero .spark{position:absolute;color:var(--ink)}
+  .steps{width:100%;margin-top:26px;display:flex;flex-direction:column;gap:14px}
+  .step{display:flex;gap:18px;align-items:flex-start;text-align:left;background:var(--paper-hi);
+        border:1px solid rgba(122,16,35,.18);border-radius:16px;padding:19px 20px 19px 18px;align-items:center;
+        box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 16px -10px rgba(122,16,35,.25)}
+  .num{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;
+       font-family:var(--en);font-weight:700;font-size:25px;line-height:1;box-shadow:0 0 0 3px var(--paper-hi),0 0 0 4px rgba(122,16,35,.35)}
+  .step .k{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.3em;color:var(--ink-2);margin-top:1px}
+  .step .t{font-weight:800;font-size:17.5px;letter-spacing:-.01em;line-height:1.45;color:var(--ink);margin-top:3px}
+  .step .s{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:6px}
+  .p2 .orn.mid{margin-top:30px}
+  .gift{margin-top:16px;font-size:17.5px;line-height:1.6;color:var(--text)}
+  .gift b{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(122,16,35,.12) 62%)}
+  .sign{margin-top:22px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--ink)}
+  .sign svg{width:18px;height:17px}
+  .note{margin-top:auto;padding-top:12px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
+</style>
+</head>
+<body>
+<!-- reusable glyphs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="bun" viewBox="0 0 24 22">
+      <g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M8.2 9.2C6.6 7.4 6.2 3.6 7.4 2.2 8.8.8 10.8 3.6 11 8.1"/>
+        <path d="M15.8 9.2c1.6-1.8 2-5.6.8-7-1.4-1.4-3.4 1.4-3.6 5.9"/>
+        <path d="M4 14.6c0-3.7 3.6-6.6 8-6.6s8 2.9 8 6.6c0 3.4-3.1 5.9-8 5.9s-8-2.5-8-5.9z"/>
+      </g>
+      <circle cx="9.3" cy="14" r=".95" fill="currentColor"/><circle cx="14.7" cy="14" r=".95" fill="currentColor"/>
+    </symbol>
+    <symbol id="frame" viewBox="0 0 564 812" preserveAspectRatio="none">
+      <g fill="none" stroke="#7A1023">
+        <rect x=".5" y=".5" width="563" height="811" stroke-opacity=".55"/>
+        <path stroke-opacity=".8" stroke-width="1.2" d="M26 8H538M26 804H538M8 26V786M556 26V786
+          M26 8A18 18 0 0 1 8 26M538 8A18 18 0 0 0 556 26M26 804A18 18 0 0 0 8 786M538 804A18 18 0 0 1 556 786"/>
+      </g>
+    </symbol>
+    <symbol id="spark" viewBox="0 0 20 20"><path fill="currentColor" d="M10 0c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></symbol>
+  </defs>
+</svg>
+
+<div class="sheet">
+<!-- ================= POSTER 1 ================= -->
+<section class="poster p1" id="poster-1">
+  <div class="frame"><svg><use href="#frame"/></svg></div>
+  <div class="content">
+    <svg class="arch" viewBox="0 0 230 46"><path id="a1" d="M15 42Q115 6 215 42" fill="none"/>
+      <text text-anchor="middle"><textPath href="#a1" startOffset="50%">MATERIAL BUNNIES</textPath></text></svg>
+    <div class="orn"><svg><use href="#bun"/></svg></div>
+
+    <h1 class="title-en">MATERIAL BUNNIES</h1>
+    <h2 class="title-ko">머티리얼 버니즈</h2>
+    <div class="rule"></div>
+
+    <p class="lead">모든 소재에는 저마다의 특별함이 있어요.</p>
+    <p class="body">앙고라, 솜사탕, 오로라, 빵.<br>서로 다른 소재에서 태어난 네 마리의 토끼는<br>각자의 물성과 개성을 지니고 살아갑니다.</p>
+
+    <div class="bunnies">
+      <div class="bunny"><div class="ph"><img src="assets/mona.png" alt="모나"></div><div class="ko">모나</div><div class="en">MONA</div></div>
+      <div class="bunny"><div class="ph"><img src="assets/chouchou.png" alt="슈슈"></div><div class="ko">슈슈</div><div class="en">CHOUCHOU</div></div>
+      <div class="bunny"><div class="ph"><img src="assets/pola.png" alt="폴라"></div><div class="ko">폴라</div><div class="en">POLA</div></div>
+      <div class="bunny"><div class="ph"><img src="assets/berti.png" alt="버티"></div><div class="ko">버티</div><div class="en">BERTI</div></div>
+    </div>
+
+    <div class="foot">
+      <div class="orn wide"><svg><use href="#bun"/></svg></div>
+      <p class="motto">Every Material Has a Place</p>
+      <p class="brand">MTRL WORKS</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= POSTER 2 ================= -->
+<section class="poster p2" id="poster-2">
+  <div class="frame"><svg><use href="#frame"/></svg></div>
+  <div class="content">
+    <svg class="arch" viewBox="0 0 230 46"><path id="a2" d="M15 42Q115 6 215 42" fill="none"/>
+      <text text-anchor="middle"><textPath href="#a2" startOffset="50%">MATERIAL BUNNIES</textPath></text></svg>
+    <div class="orn"><svg><use href="#bun"/></svg></div>
+
+    <h1 class="title">머티리얼 버니즈<br>크리스마스 이벤트</h1>
+
+    <div class="hero">
+      <svg class="spark" style="left:18px;top:14px;width:14px;height:14px"><use href="#spark"/></svg>
+      <svg class="spark" style="left:40px;top:44px;width:8px;height:8px;opacity:.6"><use href="#spark"/></svg>
+      <svg class="spark" style="right:20px;top:8px;width:16px;height:16px"><use href="#spark"/></svg>
+      <svg class="spark" style="right:44px;top:42px;width:8px;height:8px;opacity:.6"><use href="#spark"/></svg>
+      <svg class="ribbon" viewBox="0 0 310 22"><rect x="0" y="4" width="310" height="14" rx="3" fill="#7A1023"/>
+        <rect x="0" y="4" width="310" height="3" rx="1.5" fill="#9A2A39"/><path d="M0 11H310" stroke="#E9C9A6" stroke-width=".8" stroke-dasharray="2 3"/></svg>
+      <div class="row">
+        <img src="assets/mona.png" alt=""><img src="assets/chouchou.png" alt=""><img src="assets/pola.png" alt=""><img src="assets/berti.png" alt="">
+      </div>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <div><div class="k">STEP 01</div>
+          <div class="t">좋아하는 토끼와 갖고 싶은 굿즈를 적어주세요.</div>
+          <div class="s">아직 없는 굿즈도 자유롭게 제안해 주세요!</div></div>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <div><div class="k">STEP 02</div>
+          <div class="t">연락처와 함께 응모함에 넣어주세요.</div></div>
+      </div>
+    </div>
+
+    <div class="orn mid"><svg><use href="#bun"/></svg></div>
+    <p class="gift">추첨을 통해 <b>버니즈의 작은 선물</b>을 보내드려요.</p>
+    <p class="sign"><svg><use href="#bun"/></svg>토끼들 올림</p>
+
+    <p class="note">※ 연락처는 당첨 안내 및 선물 발송 목적으로 수집되며, 이벤트 종료 후 파기됩니다.</p>
+  </div>
+</section>
+</div>
+</body>
+</html>
