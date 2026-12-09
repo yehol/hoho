@@ -35,6 +35,14 @@
   .grid figcaption{position:absolute;left:5px;bottom:4px;font-weight:800;font-size:8.5px;color:#fff;letter-spacing:.04em;
                    text-shadow:0 1px 3px rgba(0,0,0,.55)}
 
+  .photo .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+  .photo::before{display:none}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(60,20,20,.45),transparent 42%)}
+  .photo .frame{z-index:2;border-color:rgba(255,248,241,.75)}
+  .photo .frame::after{border-color:rgba(255,248,241,.9)}
+  .photo .label{position:absolute;left:38px;bottom:34px;z-index:2;color:#FFF8F1;text-shadow:0 1px 6px rgba(60,20,20,.45)}
+  .photo .eyebrow{color:#FFF8F1;font-size:8.5px}
+  .photo .t{font-family:var(--en);font-weight:700;font-size:24px;line-height:1;margin-top:4px}
   /* ---------- back: contact ---------- */
   .back .in{display:flex;flex-direction:column}
   .top{display:flex;justify-content:space-between;align-items:flex-start}
@@ -57,24 +65,11 @@
 </style>
 </head>
 <body>
-<!-- FRONT -->
-<section class="card front" id="card-front">
+<!-- FRONT : main image -->
+<section class="card front photo" id="card-front">
+  <img class="bg" src="assets/mona-main.jpg" alt="화장대 방의 모나">
   <div class="frame"></div>
-  <div class="in">
-    <div class="txt">
-      <p class="eyebrow">MATERIAL BUNNIES</p>
-      <h1>Material<br>Life</h1>
-      <p class="sub">몸을 이루는 소재가 곧<br>생활 방식이 되는 네 마리 토끼</p>
-      <div class="rule"></div>
-      <p class="motto">Every Material Has a Place</p>
-    </div>
-    <div class="grid">
-      <figure><img src="../posters/assets/concept-chouchou.jpg" alt=""><figcaption>슈슈</figcaption></figure>
-      <figure><img src="../posters/assets/concept-berti.jpg" alt=""><figcaption>버티</figcaption></figure>
-      <figure><img src="../posters/assets/concept-pola.jpg" alt=""><figcaption>폴라</figcaption></figure>
-      <figure><img src="../posters/assets/concept-mona.jpg" alt=""><figcaption>모나</figcaption></figure>
-    </div>
-  </div>
+  <div class="label"><p class="eyebrow">MATERIAL BUNNIES</p><p class="t">Material Life</p></div>
 </section>
 
 <!-- BACK -->
