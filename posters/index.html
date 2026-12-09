@@ -38,10 +38,12 @@
   /* ---------- shared atoms ---------- */
   .arch{width:230px;height:46px;display:block}
   .arch text{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.26em;fill:var(--ink)}
-  .orn{display:flex;align-items:center;gap:14px;color:var(--ink)}
+  .orn{display:flex;align-items:center;gap:10px;color:var(--ink);height:12px}
+  .orn>i{display:none}
   .orn::before,.orn::after{content:"";width:64px;height:1px;background:var(--line)}
   .orn.wide::before,.orn.wide::after{width:92px}
-  .orn svg{width:30px;height:28px}
+  .orn::before{box-shadow:none}
+  .orn{background:radial-gradient(circle,var(--ink) 0 2.2px,transparent 2.6px) center/12px 12px no-repeat}
   .rule{width:84px;height:1px;background:var(--line)}
 
   /* ---------- poster 1 ---------- */
@@ -50,14 +52,10 @@
   .p1 .rule{margin:28px 0 30px}
   .p1 .lead{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
   .p1 .body{margin-top:18px;font-size:16.5px;line-height:1.95;color:var(--text);font-weight:400}
-  .bunnies{display:flex;justify-content:center;gap:22px;margin-top:46px}
-  .bunny{width:102px;display:flex;flex-direction:column;align-items:center}
-  .bunny .ph{width:102px;height:116px;position:relative}
-  .bunny .ph::after{content:"";position:absolute;left:12%;right:12%;bottom:4px;height:10px;border-radius:50%;
-                    background:radial-gradient(closest-side,rgba(90,40,30,.16),transparent);z-index:-1}
-  .bunny img{width:100%;height:100%;object-fit:contain;
-             -webkit-mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 78%,transparent 100%);
-                     mask-image:radial-gradient(ellipse 56% 58% at 50% 52%,#000 78%,transparent 100%)}
+  .bunnies{display:flex;justify-content:center;gap:16px;margin-top:44px}
+  .bunny{width:108px;display:flex;flex-direction:column;align-items:center}
+  .bunny .ph{width:108px;height:115px}
+  .bunny img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 76%,transparent 100%)}
   .bunny .ko{margin-top:14px;font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--ink)}
   .bunny .en{margin-top:3px;font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.2em;color:var(--ink-2)}
   .p1 .foot{margin-top:auto;display:flex;flex-direction:column;align-items:center}
@@ -84,7 +82,7 @@
   .gift{margin-top:8px;font-size:17.5px;line-height:1.6;color:var(--text)}
   .gift b{font-weight:800;color:var(--ink);background:linear-gradient(transparent 62%,rgba(122,16,35,.12) 62%)}
   .sign{margin-top:10px;display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;letter-spacing:.12em;color:var(--ink)}
-  .sign svg{width:22px;height:20px}
+  
   .note{margin-top:auto;padding-top:6px;font-size:10.5px;line-height:1.5;color:var(--muted);letter-spacing:-.01em}
 </style>
 </head>
@@ -92,16 +90,6 @@
 <!-- reusable glyphs -->
 <svg width="0" height="0" style="position:absolute">
   <defs>
-    <symbol id="bun" viewBox="0 0 28 26">
-      <g stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="8.3" y="1.2" width="4.6" height="10" rx="2.3" fill="none"/>
-        <rect x="15.1" y="1.2" width="4.6" height="10" rx="2.3" fill="none"/>
-        <path fill="#FDF1E5" d="M5 24.2C2.6 24.2 1.8 21.4 2.2 18.6 3 12.4 7.8 8.8 14 8.8s11 3.6 11.8 9.8c.4 2.8-.4 5.6-2.8 5.6z"/>
-        <path fill="none" stroke-width=".9" d="M13.3 17.9l1.4 1.2M14.7 17.9l-1.4 1.2"/>
-      </g>
-      <circle cx="10.6" cy="17" r="1.05" fill="currentColor"/><circle cx="17.4" cy="17" r="1.05" fill="currentColor"/>
-      <ellipse cx="10.4" cy="21.4" rx="1.7" ry="1.3" fill="currentColor" opacity=".28"/><ellipse cx="17.6" cy="21.4" rx="1.7" ry="1.3" fill="currentColor" opacity=".28"/>
-    </symbol>
     <symbol id="frame" viewBox="0 0 564 812" preserveAspectRatio="none">
       <g fill="none" stroke="#7A1023">
         <rect x=".5" y=".5" width="563" height="811" stroke-opacity=".55"/>
@@ -119,7 +107,7 @@
   <div class="content">
     <svg class="arch" viewBox="0 0 230 46"><path id="a1" d="M15 42Q115 6 215 42" fill="none"/>
       <text text-anchor="middle"><textPath href="#a1" startOffset="50%">MATERIAL BUNNIES</textPath></text></svg>
-    <div class="orn"><svg><use href="#bun"/></svg></div>
+    <div class="orn"></div>
 
     <h1 class="title-en">MATERIAL BUNNIES</h1>
     <h2 class="title-ko">머티리얼 버니즈</h2>
@@ -136,7 +124,7 @@
     </div>
 
     <div class="foot">
-      <div class="orn wide"><svg><use href="#bun"/></svg></div>
+      <div class="orn wide"></div>
       <p class="motto">Every Material Has a Place</p>
       <p class="brand">MTRL WORKS</p>
     </div>
@@ -149,7 +137,7 @@
   <div class="content">
     <svg class="arch" viewBox="0 0 230 46"><path id="a2" d="M15 42Q115 6 215 42" fill="none"/>
       <text text-anchor="middle"><textPath href="#a2" startOffset="50%">MATERIAL BUNNIES</textPath></text></svg>
-    <div class="orn"><svg><use href="#bun"/></svg></div>
+    <div class="orn"></div>
 
     <h1 class="title">크리스마스 이벤트</h1>
 
@@ -169,9 +157,9 @@
       </div>
     </div>
 
-    <div class="orn mid"><svg><use href="#bun"/></svg></div>
+    <div class="orn mid"></div>
     <p class="gift">추첨을 통해 <b>버니즈의 작은 선물</b>을 보내드려요.</p>
-    <p class="sign"><svg><use href="#bun"/></svg>토끼들 올림</p>
+    <p class="sign">토끼들 올림</p>
 
     <p class="note">※ 연락처는 당첨 안내 및 선물 발송 목적으로 수집되며, 이벤트 종료 후 파기됩니다.</p>
   </div>
