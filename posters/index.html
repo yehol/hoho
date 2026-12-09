@@ -47,17 +47,18 @@
   .rule{width:84px;height:1px;background:var(--line)}
 
   /* ---------- poster 1 ---------- */
-  .p1 .title-en{font-family:var(--en);font-weight:700;font-size:47px;line-height:1;letter-spacing:.01em;white-space:nowrap;color:var(--ink);margin-top:18px}
-  .p1 .title-ko{font-family:var(--ko);font-weight:800;font-size:33px;line-height:1.2;letter-spacing:.06em;color:var(--ink);margin-top:10px}
-  .p1 .rule{margin:28px 0 30px}
-  .p1 .lead{font-weight:800;font-size:22px;letter-spacing:-.01em;color:var(--ink)}
-  .p1 .body{margin-top:18px;font-size:16.5px;line-height:1.95;color:var(--text);font-weight:400}
-  .bunnies{display:flex;justify-content:center;gap:16px;margin-top:44px}
-  .bunny{width:108px;display:flex;flex-direction:column;align-items:center}
-  .bunny .ph{width:108px;height:115px}
-  .bunny img{width:100%;height:100%;object-fit:contain;-webkit-mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 76%,transparent 100%);mask-image:radial-gradient(ellipse 62% 64% at 50% 52%,#000 76%,transparent 100%)}
-  .bunny .ko{margin-top:14px;font-weight:800;font-size:17px;letter-spacing:.06em;color:var(--ink)}
-  .bunny .en{margin-top:3px;font-family:var(--en);font-weight:600;font-size:11.5px;letter-spacing:.2em;color:var(--ink-2)}
+  .p1 .title-en{font-family:var(--en);font-weight:700;font-size:44px;line-height:1;letter-spacing:.01em;white-space:nowrap;color:var(--ink);margin-top:16px}
+  .p1 .title-ko{font-family:var(--ko);font-weight:800;font-size:28px;line-height:1.3;letter-spacing:.03em;color:var(--ink);margin-top:12px}
+  .p1 .lead{margin-top:12px;font-size:15.5px;line-height:1.6;color:var(--muted)}
+  .story{margin-top:40px;width:100%;display:flex;gap:26px;align-items:stretch;text-align:left}
+  .story .win{flex:none;width:246px;height:344px;padding:6px;border:1px solid rgba(122,16,35,.45);border-radius:123px 123px 14px 14px;
+              background:var(--paper-hi);box-shadow:0 14px 28px -16px rgba(80,20,20,.45)}
+  .story .win img{display:block;width:100%;height:100%;object-fit:cover;border-radius:117px 117px 9px 9px}
+  .story ul{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:10px 0 6px}
+  .story li{padding-left:14px;border-left:2px solid rgba(122,16,35,.22)}
+  .story .nm{font-weight:800;font-size:17px;color:var(--ink);letter-spacing:.02em}
+  .story .nm span{font-weight:700;font-size:13px;color:var(--ink-2);letter-spacing:0;margin-left:2px}
+  .story .tx{margin-top:6px;font-size:14px;line-height:1.65;color:var(--text)}
   .p1 .foot{margin-top:auto;display:flex;flex-direction:column;align-items:center}
   .p1 .motto{font-family:var(--en);font-weight:600;font-size:30px;letter-spacing:.01em;color:var(--ink);margin-top:16px}
   .p1 .brand{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.55em;color:var(--ink);margin-top:14px;padding-left:.55em}
@@ -110,17 +111,21 @@
     <div class="orn"></div>
 
     <h1 class="title-en">MATERIAL BUNNIES</h1>
-    <h2 class="title-ko">머티리얼 버니즈</h2>
-    <div class="rule"></div>
+    <h2 class="title-ko">물질대로 살아가는 토끼들</h2>
+    <p class="lead">몸을 이루는 소재가 곧 생활 방식이 되는 네 마리 토끼</p>
 
-    <p class="lead">모든 소재에는 저마다의 특별함이 있어요.</p>
-    <p class="body">앙고라, 솜사탕, 오로라, 빵.<br>서로 다른 소재에서 태어난 네 마리의 토끼는<br>각자의 물성과 개성을 지니고 살아갑니다.</p>
-
-    <div class="bunnies">
-      <div class="bunny"><div class="ph"><img src="assets/mona.png" alt="모나"></div><div class="ko">모나</div><div class="en">MONA</div></div>
-      <div class="bunny"><div class="ph"><img src="assets/chouchou.png" alt="슈슈"></div><div class="ko">슈슈</div><div class="en">CHOUCHOU</div></div>
-      <div class="bunny"><div class="ph"><img src="assets/pola.png" alt="폴라"></div><div class="ko">폴라</div><div class="en">POLA</div></div>
-      <div class="bunny"><div class="ph"><img src="assets/berti.png" alt="버티"></div><div class="ko">버티</div><div class="en">BERTI</div></div>
+    <div class="story">
+      <figure class="win"><img src="assets/concept-tree.jpg" alt="크리스마스 트리 속 머티리얼 버니즈"></figure>
+      <ul>
+        <li><div class="nm">슈슈 <span>· 솜사탕</span></div>
+            <p class="tx">바람과 물에 약하지만, 언젠가 바다를 보러 가는 꿈을 꿔요.</p></li>
+        <li><div class="nm">버티 <span>· 빵</span></div>
+            <p class="tx">난롯가가 좋지만, 눅눅해지지 않으려고 매일 산책을 나가요.</p></li>
+        <li><div class="nm">폴라 <span>· 오로라</span></div>
+            <p class="tx">눈에 띄는 게 부끄러워 숨지만, 혼자인 밤엔 춤을 춰요.</p></li>
+        <li><div class="nm">모나 <span>· 앙고라</span></div>
+            <p class="tx">하루의 대부분을 긴 털을 단정히 빗으며 보내요.</p></li>
+      </ul>
     </div>
 
     <div class="foot">
