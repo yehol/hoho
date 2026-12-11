@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>MATERIAL BUNNIES — 응모권</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600&family=Jost:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  /* 90 × 50 mm entry card, 1 mm = 6 px — same palette as the MTRL business card */
+  :root{--ink:#8A6E52;--accent:#BFA27F;--text:#2F2821;--muted:#9A8A79;--line:rgba(150,122,92,.55);
+        --ks:'Pretendard',sans-serif;--en:'Jost','Pretendard',sans-serif;--mo:'Montserrat','Pretendard',sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:#EDE4DA;display:grid;grid-template-columns:repeat(2,540px);gap:56px 36px;padding:40px;color:var(--text);
+       font-family:var(--ks);-webkit-font-smoothing:antialiased;word-break:keep-all}
+  .cell h3{font:500 13px/1 var(--en);letter-spacing:.06em;color:#6b5b57;margin-bottom:12px}
+  .card{position:relative;width:540px;height:300px;background:#fff;overflow:hidden;box-shadow:0 14px 30px -12px rgba(60,30,20,.25)}
+  .in{position:absolute;inset:22px 30px 18px;display:flex;flex-direction:column;justify-content:space-between}
+
+  /* ---------- front: write-in side ---------- */
+  .head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.5px solid var(--accent);padding-bottom:7px}
+  .head h1{font:800 19px/1 var(--ks);color:var(--text);letter-spacing:-.01em}
+  .head h1 small{font:600 10.5px var(--mo);letter-spacing:.14em;color:var(--ink);margin-left:8px;vertical-align:2px}
+  .head .date{font:600 12.5px var(--mo);letter-spacing:.04em;color:var(--ink)}
+  .row{display:flex;align-items:flex-end;gap:10px}
+  .lab{flex:none;width:86px;font:700 13.5px/1.15 var(--ks);color:var(--ink)}
+  .lab i{display:block;font:500 10px var(--ks);font-style:normal;color:var(--muted);margin-top:3px}
+  .pick{align-items:center}
+  .opts{flex:1;display:flex;justify-content:space-between}
+  .opt{display:flex;align-items:center;gap:5px}
+  .opt img{height:38px;width:auto;display:block}
+  .opt .bx{width:13px;height:13px;border:1.4px solid var(--ink);border-radius:2px;flex:none}
+  .opt span{font:600 13px var(--ks);color:var(--text)}
+  .write{flex:1;border-bottom:1.2px solid var(--line);height:40px}
+  
+  .foot{display:flex;justify-content:space-between;font:500 10.5px var(--ks);color:var(--muted)}
+  .foot b{color:var(--ink);font-weight:700}
+
+  /* ---------- back: bunnies ---------- */
+  .back .in{align-items:center;justify-content:center;inset:24px 30px}
+  .back .eyebrow{font:600 11px var(--mo);letter-spacing:.3em;padding-left:.3em;color:var(--ink)}
+  .back h2{margin-top:8px;font:600 30px/1 var(--mo);letter-spacing:.06em;color:var(--text)}
+  .back .ko{margin-top:7px;font:700 14px var(--ks);color:var(--ink)}
+  .back .bun{margin-top:16px;display:flex;gap:16px;align-items:flex-end}
+  .back .bun img{height:74px;width:auto;display:block}
+  .back .how{margin-top:14px;font:500 12px var(--ks);color:var(--muted)}
+  .back .how b{color:var(--text);font-weight:700}
+</style>
+</head>
+<body>
+
+<div class="cell"><h3>Front · 응모 작성면</h3>
+<section class="card" id="entry-front"><div class="in">
+  <div class="head"><h1>관객 참여 이벤트<small>MATERIAL BUNNIES</small></h1><p class="date">12.14 – 12.16</p></div>
+  <div class="row pick"><p class="lab">좋아하는 토끼</p>
+    <div class="opts">
+      <label class="opt"><img src="assets/hi-mona.png" alt=""><span class="bx"></span><span>모나</span></label>
+      <label class="opt"><img src="assets/hi-chouchou.png" alt=""><span class="bx"></span><span>슈슈</span></label>
+      <label class="opt"><img src="assets/hi-pola.png" alt=""><span class="bx"></span><span>폴라</span></label>
+      <label class="opt"><img src="assets/hi-berti.png" alt=""><span class="bx"></span><span>버티</span></label>
+    </div></div>
+  <div class="row r2"><p class="lab">갖고 싶은 굿즈<i>없는 굿즈도 OK!</i></p><div class="write"></div></div>
+  <div class="row r3"><p class="lab">연락처<i>전화 또는 인스타</i></p><div class="write"></div></div>
+  <div class="foot"><p>추첨을 통해 <b>버니즈의 작은 선물</b>을 보내드려요</p><p>연락처는 추첨 후 바로 폐기해요</p></div>
+</div></section></div>
+
+<div class="cell"><h3>Back · 버니즈</h3>
+<section class="card back" id="entry-back"><div class="in">
+  <p class="eyebrow">MATERIAL BUNNIES</p>
+  <h2>Christmas Event</h2>
+  <p class="ko">관객 참여 이벤트 응모권</p>
+  <div class="bun"><img src="assets/hi-mona.png" alt=""><img src="assets/hi-chouchou.png" alt=""><img src="assets/hi-pola.png" alt=""><img src="assets/hi-berti.png" alt=""></div>
+  <p class="how">뒷면을 적어 <b>응모함</b>에 넣어주세요 · @materialbunnies</p>
+</div></section></div>
+
+</body>
+</html>
