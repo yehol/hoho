@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>Material Bunnies — Posters</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Myeongjo:wght@400;700;800&family=Cormorant+Garamond:wght@500;600;700&display=swap">
+<style>
+  :root{
+    --paper:#FDF1E5;
+    --paper-hi:#FFF8F1;
+    --ink:#7A1023;        /* burgundy */
+    --ink-2:#9A2A39;
+    --text:#2A1C19;
+    --muted:#7A6560;
+    --line:rgba(122,16,35,.32);
+    --ko:'Nanum Myeongjo',serif;
+    --en:'Cormorant Garamond',serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-variant-numeric:lining-nums;background:#EDE4DA;display:flex;gap:40px;justify-content:center;align-items:flex-start;padding:40px;font-family:var(--ko);color:var(--text);
+       -webkit-font-smoothing:antialiased;font-style:normal;word-break:keep-all}
+  .sheet{display:flex;gap:40px}
+
+  /* ---------- poster shell ---------- */
+  .poster{position:relative;width:600px;height:848px;background:var(--paper);overflow:hidden;
+          box-shadow:0 1px 2px rgba(60,30,20,.08),0 18px 40px -12px rgba(60,30,20,.22)}
+  .poster::before{ /* paper grain + soft vignette */
+    content:"";position:absolute;inset:0;pointer-events:none;z-index:0;
+    background:
+      radial-gradient(120% 90% at 50% 40%,transparent 60%,rgba(150,90,60,.07) 100%),
+      url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .3  0 0 0 0 .2  0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .frame{position:absolute;inset:18px;z-index:1;pointer-events:none}
+  .frame svg{width:100%;height:100%;overflow:visible}
+  .content>*{flex-shrink:0}
+  .content{position:relative;z-index:2;height:100%;padding:44px 60px 50px;display:flex;flex-direction:column;align-items:center;text-align:center}
+
+  /* ---------- shared atoms ---------- */
+  .arch{width:230px;height:46px;display:block}
+  .arch text{font-family:var(--en);font-weight:700;font-size:13px;letter-spacing:.26em;fill:var(--ink)}
+  .orn{display:flex;align-items:center;gap:10px;color:var(--ink);height:12px}
+  .orn>i{display:none}
+  .orn::before,.orn::after{content:"";width:64px;height:1px;background:var(--line)}
+  .orn.wide::before,.orn.wide::after{width:92px}
+  .orn::before{box-shadow:none}
+  .orn{background:radial-gradient(circle,var(--ink) 0 2.2px,transparent 2.6px) center/12px 12px no-repeat}
+  .rule{width:84px;height:1px;background:var(--line)}
+
+
+  /* ---------- single A4 ---------- */
+  .content{padding:40px 54px 44px}
+  .title-en{font-family:var(--en);font-weight:700;font-size:46px;line-height:1;white-space:nowrap;color:var(--ink);margin-top:8px}
+  .title-ko{font-weight:800;font-size:15.5px;line-height:1.5;white-space:nowrap;color:var(--ink);margin-top:10px}
+  .cast{margin-top:18px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
+  .cast figure{display:flex;flex-direction:column;align-items:center}
+  .cast .ph{width:100%;aspect-ratio:1/1;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
+  .cast .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
+  .cast .nm{margin-top:8px;font-weight:800;font-size:15px;color:var(--ink)}
+  .cast .nm span{font-weight:700;font-size:11.5px;color:var(--ink-2)}
+  .cast .tx{margin-top:3px;font-size:11.5px;line-height:1.55;color:var(--text)}
+  .cast .tx b{font-weight:800;color:#B01E2F}
+  .band{margin-top:22px;width:100%;display:flex;align-items:center;gap:14px;color:var(--ink)}
+  .band::before,.band::after{content:"";flex:1;height:1px;background:var(--line)}
+  .band h3{font-family:var(--en);font-weight:700;font-size:30px;line-height:1;white-space:nowrap}
+  .band h3 small{display:block;margin-top:6px;font-family:var(--ko);font-weight:800;font-size:14px;letter-spacing:.02em}
+  .event{margin-top:16px;width:100%;display:flex;gap:14px;align-items:stretch}
+  .concept{flex:none;width:224px;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
+  .concept img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 60%;border-radius:9px}
+  .steps{flex:1;display:flex;flex-direction:column;gap:8px}
+  .step{flex:none;display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper-hi);border:1px solid rgba(122,16,35,.18);border-radius:14px;padding:8px 10px;
+        box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 16px -10px rgba(122,16,35,.25)}
+  .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:18px;line-height:1;
+       box-shadow:0 0 0 2.5px var(--paper-hi),0 0 0 3.5px rgba(122,16,35,.35)}
+  .step .k{font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.3em;color:var(--ink-2)}
+  .step .t{font-weight:700;font-size:13.5px;line-height:1.45;letter-spacing:-.01em;color:var(--text);margin-top:2px}
+  .step .t b,.gift b{font-weight:800;color:#B01E2F}
+  .step .t i{font-style:normal;font-weight:400;color:rgba(122,16,35,.4);margin:0 3px}
+  .step .s{font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}
+  .gift{margin-top:14px;font-size:15px;line-height:1.6;color:var(--text)}
+  .period{margin-top:7px;display:flex;align-items:center;gap:9px;font-size:13px;font-weight:700;color:var(--ink)}
+  .period span{font-size:10.5px;font-weight:800;color:var(--paper);background:var(--ink);padding:3px 9px 2px;border-radius:999px;letter-spacing:.08em}
+  .foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:center}
+  .motto{font-family:var(--en);font-weight:600;font-size:22px;color:var(--ink);margin-top:8px}
+  .brand{font-family:var(--en);font-weight:700;font-size:11px;letter-spacing:.55em;padding-left:.55em;color:var(--ink);margin-top:6px}
+  .note{margin-top:8px;font-size:9.5px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!-- reusable glyphs -->
+<svg width="0" height="0" style="position:absolute">
+  <defs>
+    <symbol id="frame" viewBox="0 0 564 812" preserveAspectRatio="none">
+      <g fill="none" stroke="#7A1023">
+        <rect x=".5" y=".5" width="563" height="811" stroke-opacity=".55"/>
+        <path stroke-opacity=".8" stroke-width="1.2" d="M26 8H538M26 804H538M8 26V786M556 26V786
+          M26 8A18 18 0 0 1 8 26M538 8A18 18 0 0 0 556 26M26 804A18 18 0 0 0 8 786M538 804A18 18 0 0 1 556 786"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+
+<section class="poster" id="poster-single">
+  <div class="frame"><svg><use href="#frame"/></svg></div>
+  <div class="content">
+    <svg class="arch" viewBox="0 0 230 46"><path id="a1" d="M15 42Q115 6 215 42" fill="none"/>
+      <text text-anchor="middle"><textPath href="#a1" startOffset="50%">MATERIAL BUNNIES</textPath></text></svg>
+    <div class="orn"></div>
+    <h1 class="title-en">Material Life</h1>
+    <h2 class="title-ko">몸을 이루는 소재가 곧 생활 방식이 되는 네 마리 토끼</h2>
+
+    <div class="cast">
+      <figure><div class="ph"><img src="assets/concept-chouchou.jpg" alt="슈슈"></div>
+        <div class="nm">슈슈 <span>· 솜사탕</span></div>
+        <p class="tx">바람과 물에 약하지만,<br>언젠가 <b>바다를 보러<br>가는 꿈</b>을 꿔요.</p></figure>
+      <figure><div class="ph"><img src="assets/concept-berti.jpg" alt="버티"></div>
+        <div class="nm">버티 <span>· 빵</span></div>
+        <p class="tx">난롯가가 좋지만,<br>눅눅해지지 않으려고<br><b>매일 산책</b>을 나가요.</p></figure>
+      <figure><div class="ph"><img src="assets/concept-pola.jpg" alt="폴라"></div>
+        <div class="nm">폴라 <span>· 오로라</span></div>
+        <p class="tx">눈에 띄는 게<br>부끄러워 숨지만,<br><b>혼자인 밤엔 춤</b>을 춰요.</p></figure>
+      <figure><div class="ph"><img src="assets/concept-mona.jpg" alt="모나"></div>
+        <div class="nm">모나 <span>· 앙고라</span></div>
+        <p class="tx">하루의 대부분을<br><b>긴 털을 단정히<br>빗으며</b> 보내요.</p></figure>
+    </div>
+
+    <div class="band"><h3>Christmas Event<small>관객 참여 이벤트</small></h3></div>
+
+    <div class="event">
+      <figure class="concept"><img src="assets/christmas-snow.jpg" alt="눈밭의 버니즈"></figure>
+      <div class="steps">
+        <div class="step"><div class="num">1</div>
+          <div><div class="k">STEP 01</div>
+            <div class="t"><b>좋아하는 토끼</b><i>/</i><br><b>갖고 싶은 굿즈</b>를 적어주세요.</div>
+            <div class="s">아직 없는 굿즈도 제안해 주세요!</div></div></div>
+        <div class="step"><div class="num">2</div>
+          <div><div class="k">STEP 02</div>
+            <div class="t"><b>연락드릴 연락처</b>와 함께<br>응모함에 넣어주세요.</div></div></div>
+      </div>
+    </div>
+
+    <p class="gift">추첨을 통해 <b>버니즈의 작은 선물</b>을 보내드려요.</p>
+    <p class="period"><span>이벤트 기간</span>2026. 12. 14 (월) – 12. 16 (수)</p>
+
+    <div class="foot">
+      <div class="orn wide"></div>
+      <p class="motto">Every Material Has a Place</p>
+      <p class="brand">MTRL WORKS</p>
+      <p class="note">※ 연락처는 당첨 안내 및 선물 발송 목적으로 수집되며, 이벤트 종료 후 파기됩니다.</p>
+    </div>
+  </div>
+</section>
+</body>
+</html>
