@@ -53,7 +53,7 @@
   .title-ko{font-weight:800;font-size:15.5px;line-height:1.5;white-space:nowrap;color:var(--ink);margin-top:10px}
   .cast{margin-top:18px;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:14px;text-align:center}
   .cast figure{display:flex;flex-direction:column;align-items:center}
-  .cast .ph{width:100%;aspect-ratio:1/1;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
+  .cast .ph{width:100%;aspect-ratio:4/3;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
   .cast .ph img{display:block;width:100%;height:100%;object-fit:cover;border-radius:9px}
   .cast .nm{margin-top:8px;font-weight:800;font-size:15px;color:var(--ink)}
   .cast .nm span{font-weight:700;font-size:11.5px;color:var(--ink-2)}
@@ -64,15 +64,15 @@
   .band h3{font-family:var(--en);font-weight:700;font-size:30px;line-height:1;white-space:nowrap}
   .band h3 small{display:block;margin-top:6px;font-family:var(--ko);font-weight:800;font-size:14px;letter-spacing:.02em}
   .event{margin-top:16px;width:100%;display:flex;gap:14px;align-items:stretch}
-  .concept{flex:none;width:224px;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
-  .concept img{display:block;width:100%;height:100%;object-fit:cover;object-position:46% 60%;border-radius:9px}
+  .concept{flex:none;align-self:center;width:262px;aspect-ratio:724/464;padding:3px;border:1px solid rgba(122,16,35,.35);border-radius:12px;background:var(--paper-hi);box-shadow:0 10px 20px -14px rgba(80,20,20,.5)}
+  .concept img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;border-radius:9px}
   .steps{flex:1;display:flex;flex-direction:column;gap:8px}
   .step{flex:none;display:flex;gap:10px;align-items:center;text-align:left;background:var(--paper-hi);border:1px solid rgba(122,16,35,.18);border-radius:14px;padding:8px 10px;
         box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 16px -10px rgba(122,16,35,.25)}
   .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--en);font-weight:700;font-size:18px;line-height:1;
        box-shadow:0 0 0 2.5px var(--paper-hi),0 0 0 3.5px rgba(122,16,35,.35)}
   .step .k{font-family:var(--en);font-weight:700;font-size:10px;letter-spacing:.3em;color:var(--ink-2)}
-  .step .t{font-weight:700;font-size:13.5px;line-height:1.45;letter-spacing:-.01em;color:var(--text);margin-top:2px}
+  .step .t{font-weight:700;font-size:13.5px;line-height:1.4;letter-spacing:-.01em;color:var(--text);margin-top:2px}
   .step .t b,.gift b{font-weight:800;color:#B01E2F}
   .step .t i{font-style:normal;font-weight:400;color:rgba(122,16,35,.4);margin:0 3px}
   .step .s{font-size:11px;line-height:1.5;color:var(--muted);margin-top:3px}
@@ -81,11 +81,11 @@
   .period span{font-size:10.5px;font-weight:800;color:var(--paper);background:var(--ink);padding:3px 9px 2px;border-radius:999px;letter-spacing:.08em}
   .event.top{margin-top:24px}
   .band h3.ko{font-family:var(--ko);font-weight:800;font-size:15.5px;line-height:1.4;white-space:nowrap}
-  .band{margin-top:34px}
+  .band{margin-top:28px}
   .cast{margin-top:24px}
   .gift{margin-top:20px}
   .title-ko{margin-top:12px}
-  .foot{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:center}
+  .foot{margin-top:auto;padding-top:18px;display:flex;flex-direction:column;align-items:center}
   .motto{font-family:var(--en);font-weight:600;font-size:22px;color:var(--ink);margin-top:8px}
   .brand{font-family:var(--en);font-weight:700;font-size:12px;letter-spacing:.55em;padding-left:.55em;color:var(--ink);margin-top:10px}
   .note{margin-top:8px;font-size:9.5px;color:var(--muted)}
@@ -120,11 +120,11 @@
       <div class="steps">
         <div class="step"><div class="num">1</div>
           <div><div class="k">STEP 01</div>
-            <div class="t"><b>좋아하는 토끼</b><i>/</i><br><b>갖고 싶은 굿즈</b>를 적어주세요.</div>
-            <div class="s">아직 없는 굿즈도 제안해 주세요!</div></div></div>
+            <div class="t"><b>좋아하는 토끼</b><i>/</i><br><b>갖고 싶은 굿즈</b>를<br>적어주세요.</div>
+            <div class="s">없는 굿즈도 제안해 주세요!</div></div></div>
         <div class="step"><div class="num">2</div>
           <div><div class="k">STEP 02</div>
-            <div class="t"><b>연락드릴 연락처</b>와 함께<br>응모함에 넣어주세요.</div></div></div>
+            <div class="t"><b>연락드릴 연락처</b>와<br>함께 응모함에<br>넣어주세요.</div></div></div>
       </div>
     </div>
 
@@ -134,16 +134,16 @@
     <div class="band"><h3 class="ko">몸을 이루는 소재가 곧 생활 방식이 되는 네 마리 토끼</h3></div>
 
     <div class="cast">
-      <figure><div class="ph"><img src="assets/concept-chouchou.jpg" alt="슈슈"></div>
+      <figure><div class="ph"><img src="assets/cast-chouchou.jpg" alt="슈슈"></div>
         <div class="nm">슈슈 <span>· 솜사탕</span></div>
         <p class="tx">바람과 물에 약하지만,<br>언젠가 <b>바다를 보러<br>가는 꿈</b>을 꿔요.</p></figure>
-      <figure><div class="ph"><img src="assets/concept-berti.jpg" alt="버티"></div>
+      <figure><div class="ph"><img src="assets/cast-berti.jpg" alt="버티"></div>
         <div class="nm">버티 <span>· 빵</span></div>
         <p class="tx">난롯가가 좋지만,<br>눅눅해지지 않으려고<br><b>매일 산책</b>을 나가요.</p></figure>
-      <figure><div class="ph"><img src="assets/concept-pola.jpg" alt="폴라"></div>
+      <figure><div class="ph"><img src="assets/cast-pola.jpg" alt="폴라"></div>
         <div class="nm">폴라 <span>· 오로라</span></div>
         <p class="tx">눈에 띄는 게<br>부끄러워 숨지만,<br><b>혼자인 밤엔 춤</b>을 춰요.</p></figure>
-      <figure><div class="ph"><img src="assets/concept-mona.jpg" alt="모나"></div>
+      <figure><div class="ph"><img src="assets/cast-mona.jpg" alt="모나"></div>
         <div class="nm">모나 <span>· 앙고라</span></div>
         <p class="tx">하루의 대부분을<br><b>긴 털을 단정히<br>빗으며</b> 보내요.</p></figure>
     </div>
